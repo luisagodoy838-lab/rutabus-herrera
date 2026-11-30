@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horarios | RutaBus</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header><strong>RutaBus</strong><nav aria-label="Menú principal"><a href="index.html">Rutas</a> <a href="horarios.html" aria-current="page">Horarios</a> <a href="contacto.html">Contacto</a></nav></header>
+  <main>
+    <h1>Consulta tu horario</h1>
+    <form id="consulta">
+      <label>Ruta <select id="ruta">
+        <option value="0">Ruta 1 – Campus a Centro</option>
+        <option value="1">Ruta 2 – Campus a Terminal</option>
+        <option value="2">Ruta 3 – Campus a Mercado</option>
+      </select></label>
+      <label>Día <select id="dia">
+        <option>Lunes</option><option>Martes</option><option>Miércoles</option>
+        <option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option>
+      </select></label>
+      <button>Ver horario</button>
+      <output id="resultado" aria-live="polite"></output>
+    </form>
+    <script>
+      const horarios = [
+        { salida: "06:30", llegada: "07:15", sabado: false },
+        { salida: "07:00", llegada: "07:50", sabado: false },
+        { salida: "08:00", llegada: "08:40", sabado: true }
+      ];
+      const ruta = document.querySelector("#ruta");
+      const dia = document.querySelector("#dia");
+      const resultado = document.querySelector("#resultado");
+      document.querySelector("#consulta").addEventListener("submit", evento => {
+        evento.preventDefault();
+        const horario = horarios[Number(ruta.value)];
+        const sinServicio = dia.value === "Domingo" || (dia.value === "Sábado" && !horario.sabado);
+        resultado.textContent = sinServicio
+          ? `${dia.value}: no hay servicio para esta ruta.`
+          : `${dia.value}: sale a las ${horario.salida} y llega a las ${horario.llegada}.`;
+      });
+    </script>
+  </main>
+  <footer>RutaBus · Horarios de los buses universitarios</footer>
+</body>
+</html>
