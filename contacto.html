@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | RutaBus</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header><strong>RutaBus</strong><nav aria-label="Menú principal"><a href="index.html">Rutas</a> <a href="horarios.html">Horarios</a> <a href="contacto.html" aria-current="page">Contacto</a></nav></header>
+  <main>
+    <h1>Contáctanos</h1>
+    <p>Formulario de demostración para dudas sobre las rutas.</p>
+    <form id="contacto">
+      <label>Nombre <input name="nombre" autocomplete="name" required></label>
+      <label>Correo <input name="correo" type="email" autocomplete="email" required></label>
+      <label>Mensaje <textarea name="mensaje" rows="4" required></textarea></label>
+      <button>Enviar</button>
+      <output id="confirmacion" aria-live="polite"></output>
+    </form>
+    <script>
+      document.querySelector("#contacto").addEventListener("submit", evento => {
+        evento.preventDefault();
+        document.querySelector("#confirmacion").textContent =
+          "Formulario validado. Esta demostración no envía mensajes.";
+      });
+    </script>
+  </main>
+  <footer>RutaBus · Horarios de los buses universitarios</footer>
+</body>
+</html>
